@@ -6,11 +6,16 @@
 
 int main(int argc, char** argv) {
     if (argc < 4) return 2;
-    auto* request = argc == 5 && std::strcmp(argv[4], "refresh") == 0 ?
+    const bool cancel = argc == 5 && (std::strcmp(argv[4], "cancel") == 0 ||
+                                      std::strcmp(argv[4], "db-cancel") == 0);
+    MiCatalogRequest* request = argc == 5 && std::strcmp(argv[4], "refresh") == 0 ?
         mi_catalog_request_refresh(argv[1], argv[3]) : argc == 5 && std::strcmp(argv[4], "fresh") == 0 ?
-        mi_catalog_request_start(argv[1], argv[3]) : mi_catalog_request_start_url(argv[1], argv[3], argv[2]);
+        mi_catalog_request_start(argv[1], argv[3]) :
+        argc == 5 && (std::strcmp(argv[4], "db-refresh") == 0 || std::strcmp(argv[4], "db-cancel") == 0) ?
+        mi_catalog_request_refresh_url(argv[1], argv[3], argv[2]) :
+        mi_catalog_request_start_url(argv[1], argv[3], argv[2]);
     if (!request) return 3;
-    if (argc == 5 && std::strcmp(argv[4], "cancel") == 0) {
+    if (cancel) {
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         auto begin = std::chrono::steady_clock::now();
         mi_catalog_request_close(request);

@@ -1,5 +1,11 @@
 # Catálogo personalizado y descargas exclusivas del CDN
 
+> **Actualización 2026-12-01.** El catálogo de ejecución es una SQLite R2
+> (`catalog-explorer/v1`) con actualización explícita; las descargas de mods
+> siguen siendo exclusivamente del CDN. Ver
+> [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md). Las referencias al JSON
+> schema 2 describen la etapa anterior o las pruebas de transporte.
+
 Fecha: 2026-10-30. Sustituye la política anterior de origen oficial con fallback.
 
 ## Fuente única

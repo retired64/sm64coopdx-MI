@@ -1,5 +1,11 @@
 # Build temporal: catálogo incluido como fuente exclusiva
 
+> **Estado histórico desde 2026-12-01.** El árbol `mi-main` ya incluye una DB de
+> 1,342 mods y una actualización explícita desde R2. La apertura sigue siendo
+> local; solo el botón `Actualizar catálogo` usa red. Contrato vigente:
+> [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md). Las notas siguientes
+> describen la etapa incluida exclusiva anterior.
+
 Fecha: 2026-10-30. Decisión explícita del propietario. Supera temporalmente las
 notas anteriores de apertura con caché y refresco remoto. Plan posterior:
 [REMOTE_DATABASE_PLAN.md](REMOTE_DATABASE_PLAN.md).

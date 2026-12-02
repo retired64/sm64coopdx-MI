@@ -1,7 +1,7 @@
 # Publicar una release Android MI
 
 El workflow manual `.github/workflows/mi-actions-release.yml` publica la versión
-que declaran Gradle y el manifiesto. Primera versión: `v1.5.1-mi.1`. Solo admite
+que declaran Gradle y el manifiesto. Versión de referencia: `v1.5.1-mi.2`. Solo admite
 la rama `mi-main`; no publica por push, PR ni por ejecutar el build de artefactos.
 
 ## Flujo

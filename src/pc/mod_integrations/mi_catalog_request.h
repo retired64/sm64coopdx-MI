@@ -21,12 +21,15 @@ struct MiCatalogFetchInfo {
     enum MiCatalogFetchError error;
 };
 /* cacheDirectory must be a dedicated MI directory under the game's write path.
- * Current product mode: start and refresh load only the bundled SQLite database,
- * ignoring remote caches and doing no catalog network IO. Explicit URL override
- * is reserved for transport regression tests, not wired to the product UI. */
+ * Product mode opens the cached R2 database or the included database without
+ * network IO. An explicit refresh downloads the public manifest and immutable
+ * SQLite from Cloudflare R2, verifies size/SHA-256 and every SQLite invariant,
+ * then keeps the previous copy when anything fails. Explicit URL overrides are
+ * reserved for transport regression tests. */
 struct MiCatalogRequest* mi_catalog_request_start(const char* cacheDirectory, const char* language);
 struct MiCatalogRequest* mi_catalog_request_refresh(const char* cacheDirectory, const char* language);
 struct MiCatalogRequest* mi_catalog_request_start_url(const char* cacheDirectory, const char* language, const char* url);
+struct MiCatalogRequest* mi_catalog_request_refresh_url(const char* cacheDirectory, const char* language, const char* manifestUrl);
 /* Transfers a new immutable snapshot, if any, to the caller; status is copied.
  * Worker threads never own or call a DJUI object. */
 bool mi_catalog_request_poll(struct MiCatalogRequest* request, uint64_t lastRevision,

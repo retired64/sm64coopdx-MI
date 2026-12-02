@@ -26,11 +26,14 @@ La documentación heredada del juego permanece en sus rutas originales.
 
 ## Integración vigente
 
-- [INCLUDED_ONLY_BUILD.md](INCLUDED_ONLY_BUILD.md): fuente incluida exclusiva, sin
-  Buscar novedades ni lectura de caché remota.
+- [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md): catálogo de 1,342 mods,
+  actualización explícita desde R2, caché, validación y límites.
 
-- [CATALOG_DATABASE.md](CATALOG_DATABASE.md): catálogo SQLite incluido, mediciones,
-  contrato remoto JSON y frontera de la migración.
+- [INCLUDED_ONLY_BUILD.md](INCLUDED_ONLY_BUILD.md): etapa histórica de fuente
+  incluida exclusiva.
+
+- [CATALOG_DATABASE.md](CATALOG_DATABASE.md): proyección SQLite schema 2,
+  mediciones y contrato remoto.
 - [SQLITE_DEPENDENCY.md](SQLITE_DEPENDENCY.md): dependencia fija y procedencia.
 
 - [CDN_ONLY_CATALOG.md](CDN_ONLY_CATALOG.md): fuente JSON personalizada, descargas
@@ -85,16 +88,20 @@ Reorganización: 2026-10-29. Se trasladan los cuatro documentos MI de la raíz y
 cinco documentos de docs/mi/ a esta carpeta. No cambia código ni configuración.
 
 
-## Catálogo incluido — 2026-10-30
+## Catálogo incluido y R2 — 2026-12-01
 
-La apertura usa caché o catálogo incluido sin descargar JSON; solo Buscar novedades
-consulta el repositorio. Contrato: [BUNDLED_CATALOG.md](BUNDLED_CATALOG.md).
+La apertura usa la DB local validada o la incluida, sin red. `Actualizar catálogo`
+consulta `catalog-explorer/v1`, descarga la SQLite inmutable, verifica tamaño,
+SHA-256, esquema y conteo, y la guarda en caché. Contrato vigente:
+[R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md). La etapa incluida
+exclusiva queda como histórica.
 
 
 ## Versionado MI y catálogo incluido
 
 Regla vigente: [VERSIONING_AND_RELEASES.md](VERSIONING_AND_RELEASES.md). Conservar versionCode y firma upstream;
-personalizar solo versionName. Catálogo incluido actualizado: 1,311 mods.
+personalizar solo versionName. Catálogo incluido actualizado: 1,342 mods
+(1,428 archivos).
 
 
 ## Workflow manual de releases

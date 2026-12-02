@@ -108,11 +108,12 @@ jobs:
           cat > "$RUNNER_TEMP/mi-release-notes.md" <<EOF
           Native mod catalog integration for Android, based on the stable upstream Android version.
 
-          - Browse the bundled catalog, search mods and view their details.
+          - Browse the bundled catalog of 1,342 current mods, search and view details.
           - Download and install supported Lua/ZIP mods from the catalog CDN.
           - Update individual managed mods with transactional replacement and recovery.
           - The game retains its own mod refresh and activation controls.
-          - Catalog data is included in the APK; remote catalog refresh is disabled.
+          - Catalog data is included in the APK and can be refreshed on demand
+            from the public R2 SQLite with size and SHA-256 verification.
 
           ARM64 only. The game requests your own ROM at startup. No ROM is included.
           Package, versionCode and public signing key are inherited from upstream.

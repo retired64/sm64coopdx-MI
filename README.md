@@ -24,12 +24,13 @@ release decisions remain with the maintainer.
 - An in-game catalog with search, pagination, mod details, and thumbnails.
 - A readable, responsive layout that respects the game's menu scale.
 - English, Spanish, and Portuguese MI labels, with compiled fallback translations.
-- A read-only SQLite catalog included in the APK as the only catalog source.
-  This build has no Check for news action and ignores older remote catalog caches.
+- A read-only SQLite catalog included in the APK with 1,342 current mods.
+  Opening is local; an explicit **Update catalog** action can fetch the published
+  R2 SQLite, verify it and use it while keeping the previous copy as fallback.
 - Mod downloads exclusively from the MI CDN; no official-site download fallback.
 - Direct installation of standalone Lua files and ZIP packages, with real
   download/install progress and cancellation before replacement begins.
-- Local version comparisons against the included catalog for MI-managed mods.
+- Local version comparisons against the current catalog for MI-managed mods.
 - Individual updates that preserve the installed destination, check local
   changes, and use a backup and transaction journal for rollback and recovery.
 
@@ -44,7 +45,7 @@ the latest changes still need the full physical-device validation described in
 ## Screenshots
 
 Captured on Android with the Spanish interface. Open an image to view it at full size.
-These screenshots show an earlier build; the current included-only build omits Check for news.
+These screenshots show an earlier build; the current build includes the R2 database update action.
 
 ### Native Mods menu
 
@@ -66,8 +67,8 @@ These screenshots show an earlier build; the current included-only build omits C
 4. Return to the game's Mods screen, refresh its list, and use its usual controls
    to activate the mod.
 
-The local Updates filter compares MI-managed mods against the included catalog;
-this build does not check the repository for newer catalog data.
+The local Updates filter compares MI-managed mods against the current catalog;
+use **Update catalog** to fetch a newer published database from R2.
 Updates are explicit user actions. MI checks receipts and file hashes rather
 than relying on a version label inside `main.lua`. Local edits or conflicting
 files can block replacement to protect existing content.
@@ -78,8 +79,8 @@ unexpected files or modified backups, it preserves evidence and reports the
 problem instead of forcing an overwrite.
 
 Currently supported installation inputs are **ZIP and standalone Lua**.
-DynOS installation, RAR/7z extraction, manual association of existing mods, Update all, remote SQLite
-catalog updates, and a standalone desktop application remain future work.
+DynOS installation, RAR/7z extraction, manual association of existing mods, Update all,
+and a standalone desktop application remain future work.
 
 ## APKs, builds, and future releases
 
@@ -151,8 +152,9 @@ Most engineering notes are currently written in Spanish.
 - [Rules and integration contracts](mi-docs/RULES.md).
 - [Upstream setup](mi-docs/UPSTREAM_SETUP.md) and
   [stable Android synchronization](mi-docs/MANTENER-UPDATES.md).
-- [Included-only build](mi-docs/INCLUDED_ONLY_BUILD.md) and
-  [future remote database plan](mi-docs/REMOTE_DATABASE_PLAN.md).
+- [R2 catalog integration and update flow](mi-docs/R2_CATALOG_INTEGRATION.md).
+- [Historical included-only build](mi-docs/INCLUDED_ONLY_BUILD.md) and
+  [remote database design](mi-docs/REMOTE_DATABASE_PLAN.md).
 - [CDN-only catalog policy](mi-docs/CDN_ONLY_CATALOG.md).
 - [Bundled SQLite catalog and performance measurements](mi-docs/CATALOG_DATABASE.md).
 - [Installation](mi-docs/CATALOG_INSTALLATION.md),

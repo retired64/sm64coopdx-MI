@@ -54,6 +54,8 @@ struct MiCatalog* mi_catalog_bundled(const char* language);
 struct MiCatalog* mi_catalog_sample(void);
 void mi_catalog_free(struct MiCatalog* catalog);
 enum MiCatalogStatus mi_catalog_status(const struct MiCatalog* catalog);
+/* Validated catalog identity, or an empty string when the snapshot is invalid. */
+const char* mi_catalog_catalog_id(const struct MiCatalog* catalog);
 size_t mi_catalog_count(const struct MiCatalog* catalog);
 const struct MiCatalogEntry* mi_catalog_entry(const struct MiCatalog* catalog, size_t index);
 bool mi_catalog_matches(const struct MiCatalogEntry* entry, const char* query);

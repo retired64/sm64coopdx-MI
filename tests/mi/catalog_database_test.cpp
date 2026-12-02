@@ -9,6 +9,7 @@ static std::string read(const char *p) {
 static void equal(const MiCatalog *a, const MiCatalog *b) {
   assert(mi_catalog_status(a) == MI_CATALOG_READY &&
          mi_catalog_status(b) == MI_CATALOG_READY);
+  assert(a->catalogId == b->catalogId);
   assert(a->entries.size() == b->entries.size());
   for (size_t i = 0; i < a->entries.size(); ++i) {
     assert(!memcmp(&a->entries[i], &b->entries[i], sizeof(MiCatalogEntry)));

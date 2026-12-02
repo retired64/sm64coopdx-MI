@@ -15,6 +15,7 @@ using nlohmann::json;
 
 struct MiCatalog {
     MiCatalogStatus status = MI_CATALOG_INVALID;
+    std::string catalogId;
     std::vector<MiCatalogEntry> entries;
     std::vector<std::vector<MiCatalogFile>> files;
     std::vector<std::vector<MiCatalogVersion>> versions;
@@ -116,6 +117,7 @@ extern "C" struct MiCatalog* mi_catalog_parse_language(const char* text, size_t 
             !std::all_of(id.begin() + 7, id.end(), [](char c) {
                 return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
             })) return catalog;
+        catalog->catalogId = id;
         auto mods = root.find("mods");
         if (mods == root.end() || (!mods->is_array() && !mods->is_object()) || mods->size() > MAX_MODS) return catalog;
         auto count = root.find("mod_count");
@@ -232,6 +234,9 @@ extern "C" struct MiCatalog* mi_catalog_sample(void) { return mi_catalog_parse(S
 extern "C" void mi_catalog_free(struct MiCatalog* catalog) { delete catalog; }
 extern "C" enum MiCatalogStatus mi_catalog_status(const struct MiCatalog* catalog) {
     return catalog ? catalog->status : MI_CATALOG_INVALID;
+}
+extern "C" const char* mi_catalog_catalog_id(const struct MiCatalog* catalog) {
+    return catalog && catalog->status == MI_CATALOG_READY ? catalog->catalogId.c_str() : "";
 }
 extern "C" size_t mi_catalog_count(const struct MiCatalog* catalog) {
     return catalog && catalog->status == MI_CATALOG_READY ? catalog->entries.size() : 0;

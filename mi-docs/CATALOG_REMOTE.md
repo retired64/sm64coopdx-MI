@@ -1,5 +1,10 @@
 # Catálogo remoto MI — etapa 2
 
+> **Actualización 2026-12-01.** El producto usa ahora la SQLite de
+> `catalog-explorer/v1` desde R2, con actualización explícita. El JSON schema 2
+> descrito aquí queda solo para pruebas de transporte. Contrato vigente:
+> [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md).
+
 > Ampliación local — 2026-10-30: tarjetas con miniaturas y consulta de versiones
 > posteriores, sin reemplazo de archivos. Diseño y ciclo de vida vigentes:
 > [CATALOG_THUMBNAILS.md](CATALOG_THUMBNAILS.md),

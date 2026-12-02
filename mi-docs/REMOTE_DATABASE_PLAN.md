@@ -1,8 +1,13 @@
 # Plan futuro: catálogo SQLite remoto en el CDN
 
+> **Actualización 2026-12-01.** La funcionalidad ya está implementada sobre
+> `catalog-explorer/v1`: manifiesto pequeño, SQLite inmutable, verificación,
+> caché y actualización explícita. Ver
+> [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md). Este documento conserva
+> el diseño previo y las etapas de validación.
+
 Fecha: 2026-10-30. Propuesta de contrato público, no funcionalidad habilitada.
-Estado actual: [INCLUDED_ONLY_BUILD.md](INCLUDED_ONLY_BUILD.md). Este build solo
-usa la base incluida y no ofrece Buscar novedades.
+Estado histórico: [INCLUDED_ONLY_BUILD.md](INCLUDED_ONLY_BUILD.md).
 
 ## Objetivo y recursos públicos
 

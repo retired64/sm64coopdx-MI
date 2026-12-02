@@ -45,6 +45,7 @@ jobs:
       - name: Validate MI contracts without a ROM
         run: |
           python3 tools/mi/embed_catalog.py --check
+          python3 tools/mi/test_r2_import.py
           python3 tools/mi/test_catalog.py
           python3 tools/mi/test_updates.py
           python3 tools/mi/test_install.py

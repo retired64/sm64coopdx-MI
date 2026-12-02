@@ -1,7 +1,13 @@
-# Catálogo SQLite incluido: apertura rápida y contrato JSON remoto
+# Catálogo SQLite incluido: apertura rápida y contrato remoto
+
+> **Actualización 2026-12-01.** La fuente schema 2 se genera desde el catálogo
+> R2 con `tools/mi/import_r2_catalog.py`; la DB incluida tiene 1,342 mods. El
+> runtime puede descargar la SQLite de `catalog-explorer/v1` con validación y
+> caché. Ver [R2_CATALOG_INTEGRATION.md](R2_CATALOG_INTEGRATION.md). El JSON
+> sigue siendo la fuente de build y el contrato de transporte de pruebas.
 
 Fecha: 2026-10-30. Alcance: primera migración del catálogo incluido en el APK.
-No cambia instalación, recibos, activación ni la fuente remota publicada.
+Posteriormente se añadió la actualización explícita de la DB R2.
 
 ## Arquitectura
 

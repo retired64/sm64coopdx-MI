@@ -66,7 +66,7 @@ revisarla al actualizar el plugin; no omitir la comparación para hacer pasar CI
 
 ## Firma e identidad
 
-Se conserva com.maniscat2.sm64coopdx, versionCode 42 y versionName 1.5.1. Se usa
+Se conserva com.maniscat2.sm64coopdx, versionCode 42 y versionName 1.5.1-mi.2. Se usa
 la clave/certificado públicos heredados del repositorio, solo como firma de prueba.
 No se generan nuevas claves privadas ni se usa una identidad exclusiva de MI.
 Antes de publicación propia debe diseñarse identidad/versionado y continuidad de

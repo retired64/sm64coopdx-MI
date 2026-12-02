@@ -248,6 +248,7 @@ Para catálogo/UI/idiomas y en sincronizaciones:
 
 ```sh
 python tools/mi/embed_catalog.py --check
+python tools/mi/test_r2_import.py
 python tools/mi/test_catalog.py
 python tools/mi/test_updates.py
 python tools/mi/test_thumbnails.py --bundled-curl
@@ -379,30 +380,35 @@ Contrato vigente: mi-docs/CDN_ONLY_CATALOG.md. No restablecer main/db ni fallbac
 a descargas oficiales. Conservar IDs/recibos, namespace de caché CDN y rechazo
 de instalaciones sin mirror disponible. DynOS requiere su implementación propia.
 
-## Catálogo incluido — 2026-10-30
+## Catálogo incluido — actualizado 2026-12-01
 
-Ver mi-docs/BUNDLED_CATALOG.md. Apertura local sin red de JSON; consulta solo por
-acción explícita. Fuente pública assets/mi/catalog.json, salida generada
-mi_catalog_bundled.inc y verificación del generador --check. Conservar tests.
+Ver mi-docs/BUNDLED_CATALOG.md y mi-docs/R2_CATALOG_INTEGRATION.md. Apertura
+local sin red; consulta remota solo por acción explícita. Fuente pública
+assets/mi/catalog.json (proyección schema 2 del catálogo R2), salida generada
+mi_catalog_bundled.inc y verificación del generador --check. El importador
+reproducible es tools/mi/import_r2_catalog.py. Conservar tests.
 
-## Catálogo SQLite incluido — 2026-10-30
+## Catálogo SQLite incluido y DB remota — actualizado 2026-12-01
 
-Ver mi-docs/CATALOG_DATABASE.md y SQLITE_DEPENDENCY.md. JSON permanece como
-contrato remoto/caché; la copia incluida es SQLite de solo lectura. Generador
-build_catalog_db.py, lector mi_catalog_database.inc y wrapper mi_sqlite.c deben
-conservar el mismo DTO que JSON. test_catalog.py incluye igualdad EN/ES/PT y
-fallos de DB; tests nativos enlazan la misma dependencia fija del juego. No
-confundir benchmark CLI con FPS ni declarar migrada la caché remota.
+Ver mi-docs/CATALOG_DATABASE.md, mi-docs/R2_CATALOG_INTEGRATION.md y
+SQLITE_DEPENDENCY.md. JSON sigue siendo la fuente schema 2 del build; la copia
+incluida es SQLite de solo lectura. Generador build_catalog_db.py, lector
+mi_catalog_database.inc y wrapper mi_sqlite.c deben conservar el mismo DTO que
+JSON. test_catalog.py incluye igualdad EN/ES/PT y fallos de DB; tests nativos
+enlazan la misma dependencia fija del juego.
 
-## Modo incluido exclusivo vigente — 2026-10-30
-
-Ver mi-docs/INCLUDED_ONLY_BUILD.md. El producto no lee caché remota ni descarga
-catálogo; ambas entradas start/refresh usan la DB incluida. No restaurar Buscar
-novedades hasta implementar y validar el plan de REMOTE_DATABASE_PLAN.md.
-Actualizaciones es un filtro local y debe describirse como tal.
+La apertura usa la DB local validada o la incluida, sin red. La acción explícita
+de actualización consulta el manifiesto R2 `catalog-explorer/v1/latest.json`,
+descarga la SQLite inmutable, verifica tamaño/SHA-256, application_id,
+user_version, esquema, catalog_id, conteo y regresión, y la guarda en
+`catalog-mi-v2.cache`/`.last-good`. Un fallo conserva la copia anterior. El
+lector ya acepta la DB de Explorer; no volver a introducir el JSON remoto viejo
+ni usar `catalog-kotlin/v1/catalog.db`. Actualizaciones sigue siendo un filtro
+local comparado con el catálogo vigente.
 
 
 ## Versionado MI y catálogo incluido
 
 Regla vigente: [mi-docs/VERSIONING_AND_RELEASES.md](mi-docs/VERSIONING_AND_RELEASES.md). Conservar versionCode y firma upstream;
-personalizar solo versionName. Catálogo incluido actualizado: 1,311 mods.
+personalizar solo versionName. Catálogo incluido actualizado: 1,342 mods
+(1,428 archivos, 1,294 instalables con las reglas MI actuales).

@@ -51,6 +51,7 @@ struct MiCatalogView {
     struct DjuiButton* previous;
     struct DjuiButton* next;
     struct DjuiButton* returnButton;
+    struct DjuiButton* refreshCatalog;
     struct DjuiButton* checkUpdates;
     struct MiUpdates* updates;
     struct MiUpdatesInfo updatesInfo;
@@ -671,15 +672,19 @@ static void mi_view_update(struct MiCatalogView* view) {
     bool ready = mi_catalog_status(view->catalog) == MI_CATALOG_READY;
     const char* message;
     if (view->fetch.running) message = mi_catalog_text(ready ? "UPDATING" : "LOADING");
-    else if (view->fetch.error != MI_FETCH_OK || !ready) message = mi_catalog_text("BUNDLED_ERROR");
+    else if (!ready) message = mi_catalog_text("BUNDLED_ERROR");
+    else if (view->fetch.error != MI_FETCH_OK && view->fetch.error != MI_FETCH_STORAGE)
+        message = mi_catalog_text("REMOTE_FAILED");
+    else if (!view->fetch.fromCache) message = mi_catalog_text("REMOTE");
+    else if (view->fetch.savedAt) message = mi_catalog_text("USING_SAVED");
     else message = mi_catalog_text("BUNDLED");
     char status[768] = { 0 };
     char http[24];
     snprintf(http, sizeof(http), "%ld", view->fetch.httpStatus);
     djui_language_replace((char*)message, status, sizeof(status), '@', http);
-    if (ready && !view->fetch.running && view->fetch.error != MI_FETCH_OK && view->fetch.error != MI_FETCH_STORAGE) {
+    if (ready && !view->fetch.running && view->fetch.error == MI_FETCH_STORAGE) {
         size_t used = strlen(status);
-        snprintf(status + used, sizeof(status) - used, " %s", mi_catalog_text("USING_SAVED"));
+        snprintf(status + used, sizeof(status) - used, " %s", mi_catalog_text("CATALOG_STORAGE"));
     }
     if (ready && !view->fetch.running && view->fetch.error == MI_FETCH_OK && !mi_catalog_count(view->catalog))
         snprintf(status, sizeof(status), "%s", mi_catalog_text("EMPTY"));
@@ -719,6 +724,7 @@ static void mi_view_update(struct MiCatalogView* view) {
     djui_text_set_text(view->checkUpdates->text, view->updatesOnly ? mi_catalog_text("SHOW_ALL_MODS") : filter);
     djui_base_set_enabled(&view->checkUpdates->base, !view->updatesWanted && !view->fetch.running &&
         view->updates && view->updatesInfo.state == MI_UPDATES_DONE && view->updatesInfo.available > 0 && !recoveryActive && !recoveryFailed);
+    djui_base_set_enabled(&view->refreshCatalog->base, !view->fetch.running);
     if (recoveryActive) snprintf(status, sizeof(status), "%s", mi_catalog_text("UPDATE_RECOVERING"));
     else if (recoveryFailed) snprintf(status, sizeof(status), "%s", view->recoveryStartFailed ?
         mi_catalog_text("INSTALL_STORAGE") : mi_install_error_text(recovery.error));
@@ -766,7 +772,7 @@ static void mi_page_changed(struct DjuiBase* caller) {
     mi_view_update(view);
 }
 
-static void mi_begin_request(struct MiCatalogView* view) {
+static void mi_start_request(struct MiCatalogView* view, bool refresh) {
     mi_updates_invalidate(view);
     mi_catalog_request_close(view->request);
     view->revision = 0;
@@ -775,9 +781,25 @@ static void mi_begin_request(struct MiCatalogView* view) {
     char directory[SYS_MAX_PATH];
     int written = snprintf(directory, sizeof(directory), "%s/mi", fs_writepath);
     view->request = written >= 0 && (size_t)written < sizeof(directory) ?
-        mi_catalog_request_start(directory, language) : NULL;
+        (refresh ? mi_catalog_request_refresh(directory, language) :
+                   mi_catalog_request_start(directory, language)) : NULL;
     view->fetch.running = view->request != NULL;
     view->fetch.error = view->request ? MI_FETCH_OK : MI_FETCH_NETWORK;
+    view->fetch.fromCache = !refresh;
+    view->fetch.cacheSaved = false;
+    view->fetch.savedAt = 0;
+}
+
+static void mi_begin_request(struct MiCatalogView* view) {
+    mi_start_request(view, false);
+}
+
+/* Explicit network action. Opening the panel remains local-only. */
+static void mi_refresh_catalog(struct DjuiBase* caller) {
+    struct MiCatalogView* view = mi_view_for(caller);
+    if (!view || view->fetch.running) return;
+    mi_start_request(view, true);
+    mi_view_update(view);
 }
 
 static void mi_poll_request(struct DjuiBase* base, UNUSED bool* skip) {
@@ -882,12 +904,15 @@ struct DjuiPanel* mi_catalog_panel_create(struct DjuiBase* caller) {
     struct DjuiBase* footer = djui_three_panel_get_footer(panel);
     body->on_child_render = NULL; /* Grid, not vertical flow. */
     struct DjuiSearchbox* search = djui_searchbox_create(header, mi_search_changed);
-    mi_place(&search->base, 0, 48, 0.68f, 52);
+    mi_place(&search->base, 0, 48, 0.44f, 52);
     djui_base_set_size(&search->inputbox->base, 1, 52);
     djui_base_set_size(search->inputbox->base.parent, 1, 52);
     view->search = search->inputbox;
     view->searchbox = search;
     djui_text_set_text(search->text, mi_catalog_text("SEARCH"));
+    view->refreshCatalog = djui_button_create(header, mi_catalog_text("REFRESH"), DJUI_BUTTON_STYLE_NORMAL, mi_refresh_catalog);
+    mi_place(&view->refreshCatalog->base, 0.46f, 48, 0.24f, 52);
+    view->refreshCatalog->text->base.on_render_pre = mi_action_label_fit;
     view->checkUpdates = djui_button_create(header, mi_catalog_text("NEWS_FILTER"), DJUI_BUTTON_STYLE_NORMAL, mi_check_updates);
     mi_place(&view->checkUpdates->base, 0.72f, 48, 0.28f, 52);
     view->checkUpdates->text->base.on_render_pre = mi_action_label_fit;

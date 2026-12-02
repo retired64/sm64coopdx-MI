@@ -108,6 +108,7 @@ extern "C" MiCatalog *mi_catalog_parse_database(const unsigned char *bytes,
                  std::all_of(id.begin() + 7, id.end(), [](char a) {
                    return (a >= '0' && a <= '9') || (a >= 'a' && a <= 'f');
                  }));
+      catalog->catalogId = id;
     }
     std::set<std::string> modIds;
     {
